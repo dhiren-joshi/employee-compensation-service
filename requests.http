@@ -1,0 +1,116 @@
+### Employee Compensation Service - test requests
+### Install the "REST Client" extension, then click "Send Request" above any block.
+### Start the app first (F5), then run these top to bottom.
+
+@host = http://localhost:7071/api
+
+
+###############################################################
+# PART A - CRUD
+###############################################################
+
+### List all employees (expect 13)
+GET {{host}}/employees
+
+
+### List only the Sales department (expect 3)
+GET {{host}}/employees?departmentId=2
+
+
+### Get one employee
+GET {{host}}/employees/1
+
+
+### Get an employee that doesn't exist (expect 404)
+GET {{host}}/employees/999
+
+
+### Create an employee with no bonus (expect 201)
+POST {{host}}/employees
+Content-Type: application/json
+
+{
+  "firstName": "Asha",
+  "lastName": "Kamat",
+  "departmentId": 1,
+  "salary": 900000,
+  "hireDate": "2024-03-01"
+}
+
+
+### Create with a bad department (expect 400)
+POST {{host}}/employees
+Content-Type: application/json
+
+{
+  "firstName": "Test",
+  "lastName": "User",
+  "departmentId": 99,
+  "salary": 500000
+}
+
+
+### Create with a missing field (expect 400)
+POST {{host}}/employees
+Content-Type: application/json
+
+{
+  "firstName": "Test"
+}
+
+
+### Award a bonus to the employee created above
+### Change the ID to the employeeId returned by the create request
+PUT {{host}}/employees/14
+Content-Type: application/json
+
+{
+  "bonus": 75000
+}
+
+
+### Delete that employee
+DELETE {{host}}/employees/14
+
+
+### Delete again (expect 404)
+DELETE {{host}}/employees/14
+
+
+###############################################################
+# PART B - reports
+###############################################################
+
+### 1. Total bonus (expect 1665000 across 13 employees, 9 with a bonus)
+GET {{host}}/reports/total-bonus
+
+
+### 2. Employees who never received a bonus (expect 4)
+GET {{host}}/reports/no-bonus
+
+
+### 3. Bonus as a percentage of salary (Meera highest at 42.86)
+GET {{host}}/reports/bonus-percentage
+
+
+### 4. Departments where total bonus beats average salary (expect Sales only)
+GET {{host}}/reports/departments-over-average
+
+
+### 5. Ranked by bonus, no-bonus employees last
+### Aditya and Vikram tie at rank 5; the four NULL bonuses all sit at rank 10
+GET {{host}}/reports/bonus-ranking
+
+
+### 6. Highest salary vs highest total compensation
+### Priya tops salary, Rahul tops total comp, so sameEmployee is false
+GET {{host}}/reports/top-earner
+
+
+###############################################################
+# PART C - optional default bonus
+###############################################################
+
+### Default 5% bonus applied at read time for employees with none
+### Compare Priya's EffectiveBonus here against her NULL Bonus above
+GET {{host}}/employees?applyDefaultBonus=true

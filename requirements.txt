@@ -1,0 +1,4 @@
+# azure-functions 2.x targets Python 3.13+; this project runs on 3.12,
+# which uses the 1.x line.
+azure-functions<2.0.0
+pyodbc
