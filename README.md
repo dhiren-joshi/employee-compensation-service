@@ -148,8 +148,4 @@ database errors. Database errors are logged in full but the response only says
 5. Report 6 returns a single top earner. If two people tied on salary, this would need
    changing to return both.
 
-## If I had more time
 
-- Tests against a local SQL Server container
-- Soft delete with an audit trail
-- Managed identity instead of a password in the connection string
